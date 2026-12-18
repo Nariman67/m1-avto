@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>М1 Авто: автосервис в Каспийске</title>
+<meta name="description" content="Автосервис в Каспийске на Батырая, 12/3. Покажем поломку, назовём цену и только потом починим. Без выходных с 10 до 20.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0d0e">
+<meta property="og:title" content="М1 Авто. Разберём при вас">
+<meta property="og:description" content="Покажем поломку, назовём цену и только потом починим. Каспийск, Батырая, 12/3">
+<meta property="og:image" content="https://nariman67.github.io/m1-avto/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <span class="bar-open" id="openNow"></span>
+  <a class="logo" href="#top" aria-label="М1 Авто, наверх">М1 <b>АВТО</b></a>
+  <a class="bar-tel" href="tel:+79207777411">+7 920 777‑74‑11</a>
+</header>
+
+<main>
+
+<!-- 1. Ворота, фары, снег -->
+<section class="hero" id="top">
+  <div class="hero-pic" id="heroPic">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-m-off.webp">
+      <img src="img/hero-off.webp" alt="" fetchpriority="high">
+    </picture>
+    <picture class="on">
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-m.webp">
+      <img src="img/hero.webp" alt="Чёрная машина с включёнными фарами у ворот автосервиса, идёт снег" fetchpriority="high">
+    </picture>
+  </div>
+  <h1 class="hero-h">Разберём<br>при вас</h1>
+  <canvas class="hero-snow" id="snow" aria-hidden="true"></canvas>
+  <div class="hero-flash" aria-hidden="true"></div>
+  <div class="hero-foot">
+    <p>Покажем поломку, назовём цену и&nbsp;только потом починим</p>
+    <div class="btns">
+      <button class="btn" data-book>Записаться</button>
+      <a class="btn btn-line" href="#check">Что с&nbsp;машиной?</a>
+    </div>
+    <p class="proof"><span><b>5,0</b> 2ГИС</span><span>Без выходных 10:00–20:00</span><span><b>4,5</b> Яндекс</span></p>
+  </div>
+</section>
+
+<!-- 2. Рентген: как чиним и что с машиной -->
+<section class="scan" id="scan">
+  <div class="scan-pin">
+    <div class="scan-steps" aria-live="off">
+      <div class="st"><h2>Смотрим</h2><p>Диагностика от&nbsp;500&nbsp;₽</p></div>
+      <div class="st"><h2>Разбираем</h2><p>При вас. Можно стоять рядом</p></div>
+      <div class="st"><h2>Показываем</h2><p>Видео поломки и&nbsp;цена до&nbsp;ремонта</p></div>
+      <div class="st"><h2>Чиним</h2><p>Только то, что вы одобрили</p></div>
+    </div>
+
+    <div class="car" id="car">
+      <img class="car-top" src="img/top.webp" alt="" loading="lazy" decoding="async">
+      <div class="car-ray"><img src="img/ray.webp" alt="Машина на рентгене: мотор, коробка, подвеска и тормоза" loading="lazy" decoding="async">
+        <div class="car-glow" id="glow"></div>
+      </div>
+      <i class="beam"></i>
+    </div>
+
+    <div class="pick" id="check">
+      <h2 class="pick-h">Что с&nbsp;машиной?</h2>
+      <div class="pick-l" id="pickL"></div>
+      <div class="pick-r" id="pickR"></div>
+      <div class="diag" id="diag" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Ни рубля без вашего ОК -->
+<section class="deal" id="deal">
+  <h2>Ни рубля без вашего «да»</h2>
+  <p class="lead">Мастер присылает видео и&nbsp;цену. Вы решаете, что делать. Попробуйте</p>
+  <div class="deal-row">
+    <div class="sum"><span>Вы одобрили</span><output id="sumA">0&nbsp;₽</output></div>
+    <div class="phone" id="phone"></div>
+    <div class="sum"><span>Вы заплатите</span><output id="sumB">0&nbsp;₽</output></div>
+  </div>
+  <p class="fine demo-only">Поломки и цены показаны для примера</p>
+</section>
+
+<!-- 4. Сроки из отзывов -->
+<section class="speed" id="speed">
+  <h2>Сколько ждать машину</h2>
+  <p class="lead">Сроки из&nbsp;отзывов, не&nbsp;из&nbsp;рекламы</p>
+  <div class="gauge" id="gauge"></div>
+  <div class="tabs" id="timeTabs" role="tablist"></div>
+</section>
+
+<!-- 5. Настоящие работы -->
+<section class="works" id="works">
+  <h2>«По немцам точно к&nbsp;ним»</h2>
+  <p class="lead">Антон, Audi S6, отзыв в&nbsp;Яндексе. Японцев, корейцев и&nbsp;электромобили чинят тоже</p>
+  <div class="flow" id="flow" tabindex="0" aria-label="Фото работ, листайте"></div>
+  <p class="flow-cap" id="flowCap" aria-live="polite"></p>
+  <div class="names">
+    <figure><figcaption>Саид</figcaption><blockquote>Отправил полный видеоотчёт по проделанной работе</blockquote></figure>
+    <figure><figcaption>Бага</figcaption><blockquote>Спасибо огромное мастеру Баге. 100/10</blockquote></figure>
+    <figure><figcaption>Гасан</figcaption><blockquote>Сразу поехали в Питер и доехали спокойно</blockquote></figure>
+  </div>
+</section>
+
+<!-- 6. До Нового года -->
+<section class="ny" id="ny">
+  <div class="ny-pic" aria-hidden="true"></div>
+  <h2 id="nyH"></h2>
+  <p class="lead">Одна лампочка, один день. Нажмите на&nbsp;свой</p>
+  <div class="garland" id="garland"></div>
+  <p class="road">Перед дорогой проверим аккумулятор, антифриз, печку, тормоза, щётки, свет и&nbsp;шины</p>
+</section>
+
+<!-- 7. Подарок -->
+<section class="gift" id="gift">
+  <h2>Подарок тому, у&nbsp;кого всё есть</h2>
+  <p class="lead">Проверка машины в&nbsp;М1 Авто. Впишите имя</p>
+  <div class="plate" id="plate">
+    <input id="plateIn" maxlength="12" value="МАГОМЕД" aria-label="Имя на номере" autocomplete="off" spellcheck="false">
+    <span><b>05</b><small>RUS</small></span>
+  </div>
+  <button class="btn" id="giftBtn">Скачать открытку</button>
+</section>
+
+<!-- 8. Как заехать -->
+<section class="way" id="way">
+  <div class="way-pic"><img src="img/sign.webp" alt="Вывеска «Автосервис М1 Авто» ночью" loading="lazy" decoding="async"><canvas id="snow2" aria-hidden="true"></canvas></div>
+  <div class="way-in">
+    <h2>Заезжайте на&nbsp;свет</h2>
+    <p class="way-a">Каспийск, Батырая, 12/3</p>
+    <p class="lead">Жёлтая вывеска «М1 Авто». Ворота прямо под&nbsp;ней</p>
+    <div class="btns">
+      <a class="btn" href="https://yandex.ru/maps/?rtext=~42.872052,47.644963&rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндексе</a>
+      <a class="btn btn-line" href="https://2gis.ru/kaspiysk/firm/70000001081567581" target="_blank" rel="noopener">Открыть в&nbsp;2ГИС</a>
+    </div>
+    <div class="links">
+      <a href="tel:+79207777411">Позвонить</a>
+      <a href="https://wa.me/79207777411" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/+79207777411" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="demo-only">Демо-версия сайта. Фото сервиса и отзывы взяты из 2ГИС и Яндекс Карт. Чёрная машина, рентген и ворота нарисованы.</p>
+  <p>М1 Авто, автосервис, Каспийск</p>
+</footer>
+
+<nav class="dock" aria-label="Быстрая связь">
+  <a href="tel:+79207777411">Позвонить</a>
+  <button data-book>Записаться</button>
+</nav>
+
+<dialog class="book" id="book" aria-labelledby="bookH">
+  <form id="bookForm" novalidate>
+    <button type="button" class="x" data-close aria-label="Закрыть">×</button>
+    <h2 id="bookH">Запись в&nbsp;М1 Авто</h2>
+    <fieldset><legend>День</legend><div class="chips" id="bDays"></div></fieldset>
+    <fieldset><legend>Время</legend><div class="chips" id="bSlots"></div></fieldset>
+    <label>Машина и что случилось<input name="car" placeholder="Audi A6, стучит спереди" autocomplete="off"></label>
+    <label>Ваш телефон<input name="tel" type="tel" inputmode="tel" placeholder="+7" autocomplete="tel"></label>
+    <p class="err" id="bErr" role="alert"></p>
+    <button class="btn" type="submit">Записаться</button>
+  </form>
+  <div class="done" id="bookDone" hidden></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
