@@ -57,17 +57,17 @@
     const y = scrollY, vh = innerHeight, hp = clamp(y / hero.offsetHeight);
     bar.classList.toggle('solid', y > vh * .6);
     if (hp < 1) { hero.style.setProperty('--z', calm ? 1 : (1 + hp * hp * .5).toFixed(3)); hero.style.setProperty('--f', clamp((hp - .25) * 1.3, 0, .9).toFixed(3)); }
-    const total = scan.offsetHeight - vh, p = clamp((y - scan.offsetTop) / total, -.2, 1), done = p >= .8;
+    const total = scan.offsetHeight - vh, p = clamp((y - scan.offsetTop) / total, -.2, 1), done = p >= .7;
     if (y > scan.offsetTop - vh && y < scan.offsetTop + scan.offsetHeight) {
-      const s = clamp((p - .17) / .42);
+      const s = clamp((p - .12) / .4);
       car.style.setProperty('--s', s.toFixed(4)); car.style.setProperty('--b', s > 0 && s < 1 ? 1 : 0);
-      const n = p < -.08 ? -1 : done ? 4 : p < .19 ? 0 : p < .4 ? 1 : p < .61 ? 2 : 3;
+      const n = p < -.08 ? -1 : done ? 4 : p < .16 ? 0 : p < .34 ? 1 : p < .53 ? 2 : 3;
       if (n !== step) { step = n; steps.forEach((e, i) => e.classList.toggle('on', i === n)); pick.classList.toggle('on', n === 4); n === 4 ? idle() : stopIdle(); if (n !== 4) close(); }
     }
   }
   const ask = () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  $$('a[href="#check"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: scan.offsetTop + (scan.offsetHeight - innerHeight) * .93, behavior: calm ? 'auto' : 'smooth' }); }));
+  $$('a[href="#check"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: scan.offsetTop + (scan.offsetHeight - innerHeight) * .88, behavior: calm ? 'auto' : 'smooth' }); }));
 
   /* что с машиной: x, y, ширина, высота узла в % от картинки */
   const Z = M1_ZONES, glow = $('#glow'), ray = $('.car-ray'), diag = $('#diag'), btns = {};
